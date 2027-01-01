@@ -73,6 +73,12 @@ pub async fn serve<S: Clone + Send + 'static>(
             let mut sender = sender.lock().await;
             sender.send(&output).await;
 
+            log::info!(
+                "Message sent to '{}' with header '{}'",
+                output.address,
+                output.header
+            );
+
             Some(())
         });
     }
